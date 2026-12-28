@@ -664,7 +664,8 @@ section {
   overflow: hidden;
   /* Extra room so tilted cards are not cut off, without moving the layout */
   margin-block: -40px -18px;
-  padding: 40px max(24px, calc((100vw - 1180px) / 2));
+  --cards-edge: max(24px, calc((100vw - 1180px) / 2));
+  padding: 40px var(--cards-edge);
 }
 
 .projects-horizontal-track {
@@ -1244,7 +1245,7 @@ section {
   }
 
   .projects-horizontal-wrap {
-    padding-inline: 16px;
+    --cards-edge: 16px;
   }
 
   .project-horizontal-card {
@@ -1302,6 +1303,82 @@ section {
 
   .footer-inner {
     flex-direction: column;
+  }
+}
+
+/* Short laptop screens: compact cards, so a pinned card fits below the nav */
+@media (min-width: 769px) and (max-height: 820px),
+  (min-width: 769px) and (max-width: 980px) and (max-height: 940px) {
+  .project-stage-label {
+    margin-bottom: 14px;
+  }
+
+  .project-horizontal-card {
+    min-height: 0;
+    padding: 28px 36px;
+  }
+
+  .project-topline {
+    margin-bottom: 18px;
+  }
+
+  .project-folder-tab {
+    width: 60px;
+    height: 60px;
+  }
+
+  .project-folder-tab .retro-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .project-folder-tab .retro-icon * {
+    stroke-width: 3px;
+  }
+
+  .project-card-body {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.6fr);
+    gap: 32px;
+  }
+
+  .project-horizontal-card h3 {
+    font-size: 42px;
+  }
+
+  .project-horizontal-card p {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+
+  .project-side {
+    padding: 16px;
+  }
+
+  .project-side h4 {
+    margin-bottom: 12px;
+  }
+
+  .project-tech-list {
+    padding-top: 20px;
+  }
+
+  .project-tech-list span {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+}
+
+/* Phones and very short windows: swipe through the cards
+   (same query in lib/animations.js) */
+@media (max-width: 768px), (max-height: 619px) {
+  .projects-horizontal-wrap {
+    overflow-x: auto;
+    scroll-padding-inline: var(--cards-edge);
+    scroll-snap-type: x mandatory;
+  }
+
+  .project-horizontal-card {
+    scroll-snap-align: start;
   }
 }
 
