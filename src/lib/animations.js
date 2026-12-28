@@ -17,7 +17,8 @@ export const initHeroAnimations = () => {
       opacity: 0,
       duration: 0.5,
       stagger: 0.08,
-    }, "-=0.2");
+    }, "-=0.2")
+    .from(".hero-visual", { opacity: 0, duration: 0.8 }, 0.3);
 
   heroReveal.play();
 

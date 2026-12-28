@@ -23,13 +23,13 @@ const ProjectsScrollStack = ({ projects }) => (
       </Container>
 
       <div className="projects-horizontal-wrap" aria-label="Project cards">
-        <div className="projects-horizontal-track">
+        <div className="projects-horizontal-track" data-view-angle>
           {projects.map((project, index) => (
             <article className="project-horizontal-card" key={project.title}>
               <div className="project-topline">
                 <div>
                   <span className="project-index">0{index + 1}</span>
-                  <span className="project-type">Backend system</span>
+                  <span className="project-type">{project.type ?? "Backend system"}</span>
                 </div>
                 <div className="project-folder-tab">
                   <RetroIcon name="folder" />

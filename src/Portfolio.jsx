@@ -22,6 +22,7 @@ import {
   initTextReveals,
   gsap,
 } from "./lib/animations";
+import { initViewAngle } from "./lib/viewAngle";
 import "./Portfolio.css";
 
 const skills = {
@@ -144,6 +145,41 @@ const experiences = [
 ];
 
 const projects = [
+  {
+    title: "BlackMarlin Payroll",
+    type: "Payroll platform",
+    description:
+      "I lead development of a platform that lets Nigerian businesses run payroll and pay their staff directly to their bank accounts, from first idea to launch.",
+    technologies: [
+      "TypeScript",
+      "Bun",
+      "Hono",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ",
+      "React",
+    ],
+    highlights: [
+      "Tax, pension and other deductions automated",
+      "Payslips emailed once staff are paid",
+    ],
+  },
+  {
+    title: "Trading Platform at Enyata",
+    type: "Technical Manager",
+    description:
+      "Accountable for technical delivery of a trading and portfolio management platform for a US-based client, across mobile, web, back office and backend.",
+    technologies: [
+      "Technical Leadership",
+      "System Architecture",
+      "Double-entry Ledger",
+      "Payments",
+    ],
+    highlights: [
+      "Leading a cross-functional team of 9",
+      "Payments core for naira and USD payouts",
+    ],
+  },
   {
     title: "Microservices Platform at SafeGarage",
     description:
@@ -301,7 +337,12 @@ const Portfolio = () => {
       initProjectsHorizontalScroll();
     }, rootRef.current);
 
-    return () => context.revert();
+    const stopViewAngle = initViewAngle(rootRef.current);
+
+    return () => {
+      stopViewAngle();
+      context.revert();
+    };
   }, []);
 
   useEffect(() => {
