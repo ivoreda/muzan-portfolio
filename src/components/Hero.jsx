@@ -1,5 +1,6 @@
 import { Github, Mail } from "lucide-react";
 import Container from "./Container";
+import HeroScene from "./HeroScene";
 
 const heroStack = ["Go", "Spring Boot", "PostgreSQL", "Docker", "AWS EC2"];
 
@@ -40,6 +41,7 @@ const Hero = () => (
           ))}
         </div>
       </div>
+      <HeroScene />
     </Container>
   </section>
 );

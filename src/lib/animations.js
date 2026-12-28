@@ -17,7 +17,8 @@ export const initHeroAnimations = () => {
       opacity: 0,
       duration: 0.5,
       stagger: 0.08,
-    }, "-=0.2");
+    }, "-=0.2")
+    .from(".hero-visual", { opacity: 0, duration: 0.8 }, 0.3);
 
   heroReveal.play();
 
@@ -184,24 +185,38 @@ export const initProjectsHorizontalScroll = () => {
   const getTravel = () => Math.max(0, track.scrollWidth - getVisibleWidth());
   const cardCount = track.querySelectorAll(".project-horizontal-card").length;
 
-  ScrollTrigger.create({
-    trigger: stage,
-    start: "top 84px",
-    end: () => {
-      const travel = getTravel();
-      if (travel === 0) {
-        return "+=0";
-      }
-      return `+=${Math.max((cardCount - 1) * window.innerHeight * 0.9, travel)}`;
+  const pinCards = () => {
+    ScrollTrigger.create({
+      trigger: stage,
+      start: "top 84px",
+      end: () => {
+        const travel = getTravel();
+        if (travel === 0) {
+          return "+=0";
+        }
+        return `+=${Math.max((cardCount - 1) * window.innerHeight * 0.9, travel)}`;
+      },
+      pin: true,
+      scrub: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        gsap.set(track, { x: -getTravel() * self.progress });
+      },
+    });
+
+    return () => gsap.set(track, { clearProps: "transform" });
+  };
+
+  // Phones and very short windows swipe the cards natively (same query in
+  // Portfolio.css). Pinning there would hide the bottom of the cards.
+  gsap.matchMedia().add(
+    {
+      swipe: "(max-width: 768px), (max-height: 619px)",
+      all: "all",
     },
-    pin: true,
-    scrub: true,
-    anticipatePin: 1,
-    invalidateOnRefresh: true,
-    onUpdate: (self) => {
-      gsap.set(track, { x: -getTravel() * self.progress });
-    },
-  });
+    ({ conditions }) => (conditions.swipe ? undefined : pinCards()),
+  );
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
 };
